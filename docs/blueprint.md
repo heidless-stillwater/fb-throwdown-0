@@ -1,21 +1,18 @@
-# **App Name**: ThrowDown
+# **App Name**: Clay Chronicles
 
 ## Core Features:
 
-- Blog Post Creation: Allow users to create, edit, and delete blog posts.
-- Content Organization: Categorize and tag blog posts for easy navigation and search.
-- Commenting System: Enable readers to comment on blog posts.
-- AI Content Tool: Provide an AI tool to generate content ideas based on popular keywords or topics and decide whether or not to include any suggested keywords.
-- User Authentication: Secure user accounts with login/register functionality.
-- Media Uploads: Support image and video uploads to enhance blog posts.
-- Search Functionality: Implement a search bar to find specific content within the blog.
+- Blog Post Creation: Allow users to create and format blog posts with text and images related to pottery.
+- Blog Post Display: Display blog posts in a chronological order, with featured images and excerpts on the homepage.
+- Category and Tagging: Categorize and tag blog posts for easy navigation and search related to pottery techniques, artists, or styles.
+- Image Generation: Use AI to generate images related to pottery based on the user input
 
 ## Style Guidelines:
 
-- Primary color: Deep purple (#673AB7) to convey creativity and sophistication.
-- Background color: Very light purple (#F3E5F5), a desaturated tint of the primary, for a soft, calming feel.
-- Accent color: Pink (#E91E63), an analogous color to purple, for highlighting interactive elements.
-- Font pairing: 'Playfair' (serif) for headlines and 'PT Sans' (sans-serif) for body text.
-- Use a set of consistent and modern icons, mostly line icons for categories, tags, and interactive elements.
-- Use a clean, responsive layout with a focus on readability. Ample white space and clear section dividers will be essential.
-- Subtle animations for loading new content, transitioning between pages, and highlighting interactive elements to enhance the user experience.
+- Primary color: Muted terracotta (#E07A5F), reminiscent of natural clay.
+- Background color: Soft beige (#F8F0E3), providing a warm, earthy backdrop.
+- Accent color: Dark brown (#3D405B), used for headlines and key interactive elements to provide contrast.
+- Headline font: 'Belleza' sans-serif, for headlines; body font: 'Alegreya' serif for readability, aligning with an artistic and design-focused aesthetic.
+- Use simple line icons representing pottery tools, clay forms, and kiln symbols.
+- Clean and spacious layout with a focus on showcasing high-quality images of pottery pieces.
+- Subtle fade-in animations for content loading and image transitions.

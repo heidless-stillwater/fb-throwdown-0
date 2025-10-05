@@ -1,73 +1,66 @@
-'use client';
+import { getPosts } from '@/lib/posts';
+import Link from 'next/link';
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
-import { useState, useMemo } from 'react';
-import { PostCard } from '@/components/post-card';
-import { DUMMY_POSTS, DUMMY_CATEGORIES } from '@/lib/data';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-
-export default function Home() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  const filteredPosts = useMemo(() => {
-    return DUMMY_POSTS.filter(post => {
-      const matchesCategory =
-        selectedCategory === 'all' || post.category.slug === selectedCategory;
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
-      return matchesCategory && matchesSearch;
-    });
-  }, [searchTerm, selectedCategory]);
+export default async function Home() {
+  const posts = getPosts();
 
   return (
-    <div className="space-y-8">
-      <header className="text-center space-y-4">
-        <h1 className="text-5xl md:text-7xl font-bold font-headline text-primary">ThrowDown</h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-          Welcome to ThrowDown, the ultimate resource for bloggers. Explore tips, tricks, and insights to elevate your content game.
+    <div className="container mx-auto px-4 py-8 md:py-12">
+      <div className="text-center mb-12 animate-in fade-in duration-500">
+        <h1 className="text-4xl md:text-6xl font-headline text-accent-foreground mb-4">
+          From the Studio
+        </h1>
+        <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+          Discover the art and craft of pottery. Insights, techniques, and stories from the wheel.
         </p>
-      </header>
-      
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="relative flex-grow">
-          <Input
-            type="search"
-            placeholder="Search posts..."
-            className="pl-10"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        </div>
-        <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-          <SelectTrigger className="w-full md:w-[180px]">
-            <SelectValue placeholder="All Categories" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Categories</SelectItem>
-            {DUMMY_CATEGORIES.map(category => (
-              <SelectItem key={category.id} value={category.slug}>
-                {category.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       </div>
 
-      {filteredPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map(post => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16">
-          <h2 className="text-2xl font-headline font-semibold">No Posts Found</h2>
-          <p className="text-muted-foreground mt-2">Try adjusting your search or filter.</p>
-        </div>
-      )}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in duration-500 delay-300">
+        {posts.map((post) => (
+          <Link href={`/posts/${post.slug}`} key={post.slug} className="group">
+            <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 ease-in-out group-hover:shadow-xl group-hover:-translate-y-1">
+              <CardHeader className="p-0">
+                <div className="aspect-w-16 aspect-h-9 overflow-hidden">
+                  <Image
+                    src={post.image.src}
+                    alt={post.image.alt}
+                    width={post.image.width}
+                    height={post.image.height}
+                    data-ai-hint={post.image.hint}
+                    className="object-cover w-full h-full transition-transform duration-300 ease-in-out group-hover:scale-105"
+                  />
+                </div>
+              </CardHeader>
+              <CardContent className="flex-grow p-6">
+                <p className="text-sm text-muted-foreground mb-2">{post.date}</p>
+                <CardTitle className="font-headline text-2xl mb-2 leading-tight group-hover:text-primary">
+                  {post.title}
+                </CardTitle>
+                <CardDescription>{post.excerpt}</CardDescription>
+              </CardContent>
+              <CardFooter className="p-6 pt-0">
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+              </CardFooter>
+            </Card>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
