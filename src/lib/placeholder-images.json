@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "blogging-setup",
+      "description": "A stylish desk setup with a laptop showing a blog editor.",
+      "imageUrl": "https://images.unsplash.com/photo-1741466071728-cc5691bfb535?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkZXNrJTIwbGFwdG9wfGVufDB8fHx8MTc1OTY0NTkzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desk laptop"
+    },
+    {
+      "id": "content-ideas",
+      "description": "A person brainstorming with sticky notes on a glass wall.",
+      "imageUrl": "https://images.unsplash.com/photo-1609372697655-65d874e3fe60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnJhaW5zdG9ybWluZyUyMGlkZWFzfGVufDB8fHx8MTc1OTY2MTIzOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "brainstorming ideas"
+    },
+    {
+      "id": "keyboard-close-up",
+      "description": "A close-up shot of hands typing on a mechanical keyboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1598007805442-51d4c5f83236?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0eXBpbmclMjBrZXlib2FyZHxlbnwwfHx8fDE3NTk2NjEyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "typing keyboard"
+    },
+    {
+      "id": "analytics-dashboard",
+      "description": "A screen showing a blog analytics dashboard with charts and graphs.",
+      "imageUrl": "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBjaGFydHxlbnwwfHx8fDE3NTk1OTk3ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "analytics chart"
+    },
+    {
+      "id": "seo-strategy",
+      "description": "A diagram illustrating an SEO strategy on a whiteboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1686061592689-312bbfb5c055?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxTRU8lMjBzdHJhdGVneXxlbnwwfHx8fDE3NTk2NjEyMzh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "SEO strategy"
+    },
+    {
+      "id": "social-media",
+      "description": "A smartphone screen displaying various social media app icons.",
+      "imageUrl": "https://images.unsplash.com/photo-1573152143286-0c422b4d2175?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NTk1OTgyNTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
+    }
+  ]
 }
